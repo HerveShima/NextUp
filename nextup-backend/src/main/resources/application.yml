@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/nextup}
+
+nextup:
+  catalog:
+    clean-q-test-data: ${NEXTUP_CLEAN_Q_TEST_DATA:false}
+  cors:
+    allowed-origins: ${NEXTUP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  jwt:
+    secret: ${JWT_SECRET:change-this-in-production-to-a-long-random-secret}
+    expiration-minutes: 10080 # 7 days
+  otp:
+    expiration-minutes: 10
+  email:
+    mode: ${NEXTUP_EMAIL_MODE:smtp}
+    from: ${NEXTUP_EMAIL_FROM:}
+  allowed-email-domain: augustana.edu

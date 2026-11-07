@@ -1,0 +1,10 @@
+nextup:
+  cors:
+    # An empty origin list allows same-origin traffic only; set the deployed frontend origin(s) for a split deployment.
+    allowed-origins: ${NEXTUP_CORS_ALLOWED_ORIGINS:}
+  jwt:
+    # Do not inherit the development fallback secret when running the production profile.
+    secret: ${JWT_SECRET}
+  email:
+    # Production must use a configured SMTP provider; it must never log sign-in codes.
+    mode: ${NEXTUP_EMAIL_MODE:smtp}
