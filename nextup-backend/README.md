@@ -11,6 +11,7 @@ Spring Boot API for the NextUp campus court app. The React app is in the sibling
 - Game creation, joining, leaving, and cancellation. Cancellation is retained as a status so participants can see it on their next sign-in. Game duration defaults to 90 minutes; overlap checks prevent a user from creating or joining overlapping games.
 - Profile editing for a display name, year, and sport preferences.
 - Court event schedule endpoint limited to events in the next seven days.
+- Public `GET /api/health` liveness endpoint for deployment health checks; it returns no configuration or user detail.
 - PepsiCo Rec Gym weekly hours enforced for game scheduling, check-ins, and queue offers.
 - Basketball posts support full court (up to 10 players) or half court (up to 6 players); half A/B is assigned automatically.
 
@@ -25,7 +26,7 @@ Spring Boot API for the NextUp campus court app. The React app is in the sibling
 
 Requires JDK 17+, Maven, and a MongoDB replica set. Atlas is suitable; a standalone local MongoDB does not support the transactions used for court admission.
 
-In Git Bash, set the database URI and a long random JWT secret in the shell where the backend will run, then start Spring Boot:
+In Git Bash, set the database URI and a long random JWT secret (at least 32 characters; the service refuses to start without one) in the shell where the backend will run, then start Spring Boot:
 
 ```bash
 export MONGODB_URI='mongodb+srv://<database-user>:<password>@<cluster-host>/nextup?retryWrites=true&w=majority'
@@ -51,7 +52,7 @@ Activate the production profile and configure these as deployment secrets/enviro
 - `MONGODB_URI` and `JWT_SECRET`
 - `NEXTUP_CORS_ALLOWED_ORIGINS` as a comma-separated list of exact frontend origins (scheme and host, no trailing path)
 
-For a Render deployment, use the Docker runtime and set the backend root directory to `nextup-backend`; the Dockerfile builds and launches the Spring Boot service using Render's `PORT`. Add only the production settings above in the Render service's Environment page. Do not set `NEXTUP_EMAIL_MODE=console` in production.
+For a Render deployment, use the repo-root `render.yaml` Blueprint, or create the service manually with the Docker runtime and backend root directory `nextup-backend`; the Dockerfile builds and launches the Spring Boot service using Render's `PORT`, and `/api/health` is the health-check path. Add only the production settings above in the Render service's Environment page. Do not set `NEXTUP_EMAIL_MODE=console` in production.
 
 The Q-Test court cleanup is disabled by default. Only set `NEXTUP_CLEAN_Q_TEST_DATA=true` for a deliberate cleanup run after backing up the database; it removes the test court and all records linked to it.
 

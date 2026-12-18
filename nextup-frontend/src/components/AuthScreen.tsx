@@ -4,7 +4,7 @@ import type { AuthResponse } from '../types'
 import { NextUpLogo } from './NextUpLogo'
 import { SportIcon } from './SportIcon'
 
-export function AuthScreen({ onAuthenticated }: { onAuthenticated: (auth: AuthResponse) => void }) {
+export function AuthScreen({ onAuthenticated, onExploreDemo }: { onAuthenticated: (auth: AuthResponse) => void; onExploreDemo: () => void }) {
   const [email, setEmail] = useState('')
   const [otp, setOtp] = useState('')
   const [sent, setSent] = useState(false)
@@ -77,6 +77,10 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (auth: AuthRe
               <button type="button" className="text-button" onClick={() => { setSent(false); setOtp(''); setMessage(''); setError('') }}>Use a different email</button>
             </form>
           )}
+          <div className="demo-entry">
+            <div><strong>Just looking around?</strong><span>Explore sample courts, games, and the queue. No account or email needed.</span></div>
+            <button type="button" className="button button-outline" onClick={onExploreDemo}>Explore demo <span aria-hidden="true">↗</span></button>
+          </div>
           <div className="auth-note"><span className="lock-mark" aria-hidden="true">✳</span><span>Only Augustana College email addresses can join.</span></div>
         </div>
       </section>

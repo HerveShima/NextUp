@@ -1,3 +1,9 @@
+spring:
+  data:
+    mongodb:
+      # No localhost fallback in production; set the Atlas replica-set URI.
+      uri: ${MONGODB_URI:}
+
 nextup:
   cors:
     # An empty origin list allows same-origin traffic only; set the deployed frontend origin(s) for a split deployment.

@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,14 @@ public class JwtService {
 
     @Value("${nextup.jwt.expiration-minutes}")
     private long expirationMinutes;
+
+    @PostConstruct
+    void requireStrongSecret() {
+        if (secret == null || secret.length() < 32) {
+            throw new IllegalStateException(
+                    "Set JWT_SECRET to a long random value (at least 32 characters) before starting NextUp.");
+        }
+    }
 
     private SecretKey key() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));

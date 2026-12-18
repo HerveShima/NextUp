@@ -1,0 +1,11 @@
+# Use when the Netlify site's base directory is nextup-frontend.
+# Set VITE_API_BASE_URL in Netlify environment variables for live sign-in.
+# Without it, the deployed site still offers the seeded "Explore demo" mode.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,6 +1,6 @@
 import type { AuthResponse, Court, CreateGamePost, GamePost, GamePostDetail, QueueEntry } from '../types'
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
 async function request<T>(path: string, token?: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
